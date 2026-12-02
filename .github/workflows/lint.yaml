@@ -97,7 +97,7 @@ jobs:
     timeout-minutes: 5
     steps:
     - name: Setup repository and tools
-      uses: ppat/homelab-ops-actions/actions/setup-repository-tools@27e5d37efa92e4921b02ea39480974c2b1aaa7e8 # v3.2.0
+      uses: ppat/homelab-ops-actions/actions/setup-repository-tools@9960676275837c1f9bd4a0035f40e8f4e8bb67f0 # v3.3.0
       with:
         current_fetch_depth: 1
         current_git_ref: ${{ github.head_ref }}
