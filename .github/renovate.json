@@ -14,7 +14,9 @@
     }
   ],
   "configMigration": true,
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "description": [
     "The order of the local entries in `extends` is load-bearing, because later packageRules override earlier ones on the same field.",
     "`scope-fallback` sits BEFORE the shared presets so that the presets' own `github-actions` and `internal-dependencies` scopes still win where they match; it only catches what nothing else claims.",
