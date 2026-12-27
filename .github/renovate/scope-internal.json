@@ -19,15 +19,16 @@
       "commitMessagePrefix": "{{semanticCommitType}}{{#if semanticCommitScope}}({{semanticCommitScope}}){{/if}}:"
     },
     {
+      "description": "Keep the coder CLI (mise.toml) and the coder app image (.github/compose/compose.yaml) on the same coder version in one PR, since the CLI talks to that server. Both are reported as coder/coder (the image through the custom manager in exceptions.json), with the bare version as newVersion. The coder Terraform provider is also coder/coder but is versioned separately, and is kept out by matchManagers.",
       "commitMessageTopic": "coder",
       "groupName": "coder-{{newVersion}}",
       "matchManagers": [
-        "docker-compose",
+        "custom.regex",
         "mise"
       ],
       "matchPackageNames": [
         "coder",
-        "ghcr.io/coder/coder"
+        "coder/coder"
       ]
     }
   ]
