@@ -1,7 +1,7 @@
 ---
 services:
   coder:
-    image: ghcr.io/coder/coder:v2.39.4@sha256:2ce6b2ab5b78afe05da8b62184efc7950bb0e53a32dcefab4ef1c9b22c15631a
+    image: ghcr.io/coder/coder:v2.39.7
     ports:
     - "7080:7080"
     environment:
