@@ -2,6 +2,19 @@
 
 
 
+## [3.9.0](https://github.com/ppat/coder/compare/v3.8.0...v3.9.0) (2026-12-29)
+
+
+### ✨ Features
+
+* **template:** update coder/coder (2.19.0 -&gt; 2.20.0) ([#1011](https://github.com/ppat/coder/issues/1011)) ([3b9811f](https://github.com/ppat/coder/commit/3b9811f7e60addafb8f29bfc1b205adceaacfc04))
+* **template:** update hashicorp/kubernetes (3.4.0 -&gt; 3.6.0) ([#1032](https://github.com/ppat/coder/issues/1032)) ([1049429](https://github.com/ppat/coder/commit/104942925ddb48a6cbeca2daa0f2ab5ac01fd958))
+
+
+### 🐛 Enhancements + Bug Fixes
+
+* **image:** update digest ubuntu (d66b366 -&gt; a8417de) ([#1016](https://github.com/ppat/coder/issues/1016)) ([ce97d18](https://github.com/ppat/coder/commit/ce97d18c5c1d645e10699f91fa5c170a469f9296))
+
 ## [3.8.0](https://github.com/ppat/coder/compare/v3.7.0...v3.8.0) (2026-12-14)
 
 
