@@ -6,7 +6,7 @@ kubectl  = "1.37.4"
 node     = "26.13.1"
 opentofu = "1.13.12"
 tflint   = "0.66.0"
-yq       = "4.54.3"
+yq       = "4.55.1"
 
 [settings.npm]
 package_manager = "bun"
