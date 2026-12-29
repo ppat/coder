@@ -38,6 +38,68 @@
       "schedule": [
         "before 10am on Tuesday"
       ]
+    },
+    {
+      "description": "The custom manager above owns the coder app image's version. The docker-compose manager keeps only its digest work for this image: pinning the digest after the custom manager rewrites the tag, and refreshing it if the tag is re-pushed. Without this, it would also propose version bumps from ghcr.io, which carry no release dates and so can never clear the soak.",
+      "enabled": false,
+      "matchManagers": [
+        "docker-compose"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/coder/coder"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch"
+      ]
+    },
+    {
+      "description": "Coder ships stable and experimental releases on one channel, and a release only counts as stable after roughly a month, so a 30-day soak on majors and minors reconstructs that unpublished stable channel. It reaches the coder CLI in mise.toml and the coder app image in .github/compose/compose.yaml, both reported as coder/coder (the image through the custom manager above, because ghcr.io publishes no release dates). The coder Terraform provider is coder/coder too, but templates/** is excluded because scope-shipped.json already soaks template minors for 30 days and majors for 90, and this rule must not shorten the 90.",
+      "matchFileNames": [
+        "!templates/**"
+      ],
+      "matchPackageNames": [
+        "coder",
+        "coder/coder"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ],
+      "minimumReleaseAge": "30 days"
+    },
+    {
+      "description": "Give coder patches the same 7-day soak on both copies of the coder app version, the CLI in mise.toml and the image in .github/compose/compose.yaml, so both choose the same version and land in one PR. The shared dev-tools preset already gives mise updates 7 days, and the custom manager tracking the image would otherwise get the generic 1-day patch soak and run ahead of the CLI.",
+      "matchManagers": [
+        "custom.regex",
+        "mise"
+      ],
+      "matchPackageNames": [
+        "coder",
+        "coder/coder"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "minimumReleaseAge": "7 days"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track the coder app image's version through coder's git tags instead of ghcr.io, which publishes no release dates, so the coder soak below applies to it and it groups with the coder CLI (mise reads the same tags). The tag is rewritten without its digest, because a digest from this datasource would be a git SHA. The docker-compose manager then re-pins the new tag's real image digest in a follow-up pinDigest update (see the rule below).",
+      "managerFilePatterns": [
+        "/^\\.github/compose/compose\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "(?<replaceString>image:\\s*ghcr\\.io/coder/coder:v(?<currentValue>[0-9][^@\\s]*)(?:@sha256:[a-f0-9]{64})?)"
+      ],
+      "depNameTemplate": "coder/coder",
+      "datasourceTemplate": "github-tags",
+      "extractVersionTemplate": "^v(?<version>.+)$",
+      "versioningTemplate": "semver",
+      "autoReplaceStringTemplate": "image: ghcr.io/coder/coder:v{{{newValue}}}"
     }
   ]
 }
