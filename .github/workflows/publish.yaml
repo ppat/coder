@@ -66,7 +66,7 @@ jobs:
         ref: main
 
     - name: Checkout release source and setup repository toolst.
-      uses: ppat/homelab-ops-actions/actions/setup-repository-tools@47ab12715ba5b3fc307c280a735ec80e2f2aae20 # v3.4.1
+      uses: ppat/homelab-ops-actions/actions/setup-repository-tools@e6a0d519f5f69931cfb61b4d252d48514317c6dc # v3.5.0
       with:
         current_git_ref: ${{ env.template_source_ref }}
         current_repository: ${{ github.repository }}
