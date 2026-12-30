@@ -15,7 +15,7 @@
     },
     {
       "automerge": false,
-      "description": "Hold Ubuntu major upgrades for 270 days from release, so the packages layered on top of the base image have time to gain compatibility. Overrides the 30-day soak that scope-shipped.json gives image majors generally; the `feat(image)!:` header comes from there and needs no help here.",
+      "description": "Hold Ubuntu major upgrades for 270 days from release, so the packages layered on top of the base image have time to gain compatibility. Overrides the 30-day soak that scope-shipped.json gives image majors generally; the `feat(image)!:` header comes from there (the `feat` type) and from the shared preset (the `!`), and needs no help here.",
       "matchDatasources": [
         "docker"
       ],

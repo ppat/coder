@@ -9,16 +9,6 @@
       "semanticCommitType": "chore"
     },
     {
-      "description": "Strip the breaking marker that the shared preset's major-update rule puts on every major. A major bump of an authoring tool, a linter or a CI action cannot break a consumer of either shipped artifact, so a `!` here would force a major release of both for a change neither one contains. The marker is restored in scope-shipped.json for the two trees where it is a true claim. Overriding `commitMessagePrefix` rather than `semanticCommitType` is required: an explicit prefix suppresses Renovate's own semantic-prefix generation entirely, so a rule that sets only the type cannot displace it.",
-      "matchFileNames": [
-        "**"
-      ],
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "commitMessagePrefix": "{{semanticCommitType}}{{#if semanticCommitScope}}({{semanticCommitScope}}){{/if}}:"
-    },
-    {
       "description": "Keep the coder CLI (mise.toml) and the coder app image (.github/compose/compose.yaml) on the same coder version in one PR, since the CLI talks to that server. Both are reported as coder/coder (the image through the custom manager in exceptions.json), with the bare version as newVersion. The coder Terraform provider is also coder/coder but is versioned separately, and is kept out by matchManagers.",
       "commitMessageTopic": "coder",
       "groupName": "coder-{{newVersion}}",

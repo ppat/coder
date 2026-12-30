@@ -49,7 +49,7 @@
       "semanticCommitType": "fix"
     },
     {
-      "description": "Feature-bearing update types on a shipped tree take `feat`, which sizes a minor release of both deliverables.",
+      "description": "Feature-bearing update types on a shipped tree take `feat`, which sizes a minor release of both deliverables. A major also gets the `!` marker, and so a major release, from the shared preset's major-update rule, which marks every major whose type is not `chore` and whose scope is not `internal-*`. That is a true claim on these two trees: a new Ubuntu base or a new provider major changes what workspaces get.",
       "matchFileNames": [
         "images/**",
         "templates/**"
@@ -59,17 +59,6 @@
         "major"
       ],
       "semanticCommitType": "feat"
-    },
-    {
-      "description": "Restore the breaking marker that scope-internal.json strips repo-wide. On these two trees a major update genuinely can break a consumer - a new Ubuntu base or a new provider major changes what workspaces get - so it should force a major release and a human decision. The marker must be `!` in the header: a body line reading `BREAKING CHANGE` with no colon does not parse as a breaking note and produces no major bump.",
-      "matchFileNames": [
-        "images/**",
-        "templates/**"
-      ],
-      "matchUpdateTypes": [
-        "major"
-      ],
-      "commitMessagePrefix": "{{semanticCommitType}}({{semanticCommitScope}})!:"
     },
     {
       "automerge": true,
