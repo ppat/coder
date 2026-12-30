@@ -102,11 +102,11 @@ Rule 3 is the one to be careful with. Reach for it only when you can say *why* t
 **not** produce a major release.
 
 `!` belongs only on `image`, `template` or the empty scope; rule 1 already enforces that. Nothing unshipped can break a
-consumer, so a major bump of a linter or a CI action is `chore`, never breaking. The shared Renovate presets do not
-draw that distinction and would mark every major update breaking, so `.github/renovate/scope-internal.json` strips the
-marker back off for the unshipped footprints and `scope-shipped.json` restores it for `images/**` and `templates/**`.
-That pair of overrides is load-bearing: without it a `tflint` major republishes both deliverables as a new major
-version.
+consumer, so a major bump of a linter or a CI action is `chore`, never breaking. For Renovate, the marker follows the
+type: the shared preset's major-update rule puts `!` on every major unless the header's final type is `chore` or its
+scope starts with `internal-`. `.github/renovate/scope-internal.json` types every unshipped footprint `chore` and
+`scope-shipped.json` types `images/**` and `templates/**` majors `feat`, so only shipped majors carry `!`. That typing
+is load-bearing: it is what keeps a `tflint` major from republishing both deliverables as a new major version.
 
 ## Cases that would otherwise be guessed
 
