@@ -1,6 +1,6 @@
 [tools]
 bun      = "1.4.5"
-coder    = "2.39.9"
+coder    = "2.40.0"
 kind     = "0.33.0"
 kubectl  = "1.37.4"
 node     = "26.13.1"
