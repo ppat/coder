@@ -44,7 +44,7 @@ jobs:
         fetch-depth: 0
         persist-credentials: false
     - name: Sweep release pull requests
-      uses: ppat/homelab-ops-actions/actions/release-sweep@b29230f9dbd29c4dd537f3710cb7c81f21f9db24 # v3.6.0
+      uses: ppat/homelab-ops-actions/actions/release-sweep@d07063e1990c0cc35884283bb62ee57031c891f5 # v3.7.0
       with:
         # Pull requests touching this file run only the built-in read token; the monthly
         # schedule supplies the App token needed for an authorized, live merge.

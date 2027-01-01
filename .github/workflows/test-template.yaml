@@ -43,7 +43,7 @@ jobs:
       # reference below) and, with no mise_toml override, installs straight from
       # current/mise.toml - the same `opentofu` pin the authoring toolchain uses
       # locally, so there's no second version string to drift from it.
-      uses: ppat/homelab-ops-actions/actions/setup-repository-tools@b29230f9dbd29c4dd537f3710cb7c81f21f9db24 # v3.6.0
+      uses: ppat/homelab-ops-actions/actions/setup-repository-tools@d07063e1990c0cc35884283bb62ee57031c891f5 # v3.7.0
       with:
         current_git_ref: ${{ github.head_ref || github.ref }}
         current_repository: ${{ github.repository }}
